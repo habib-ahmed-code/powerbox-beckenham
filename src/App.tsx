@@ -5,6 +5,10 @@ import {
   QrCode,
   Crown,
   User,
+  House,
+  CalendarDays,
+  ScanQrCode,
+  CircleUserRound,
   Bell,
   ChevronLeft,
   ChevronRight,
@@ -2154,7 +2158,7 @@ export default function App() {
 
   return (
     <div
-      className="min-h-dvh w-full bg-[#050507] text-white flex flex-col relative overflow-x-hidden select-none"
+      className="h-dvh w-full bg-[#050507] text-white flex flex-col relative overflow-hidden select-none"
       style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
     >
       <style>{`
@@ -2195,10 +2199,10 @@ export default function App() {
       {/* ====================================================================
           FRAMELESS FULL-VIEWPORT APP SHELL
       ==================================================================== */}
-      <div className="relative w-full min-h-dvh bg-black z-10 flex flex-col">
+      <div className="relative w-full flex-1 min-h-0 bg-black z-10 flex flex-col">
 
         {/* INNER 393x852 OLED PITCH-BLACK VIEWPORT */}
-        <div className="relative w-full flex-1 bg-[#000000] overflow-hidden flex flex-col">
+        <div className="relative w-full flex-1 min-h-0 bg-[#000000] overflow-hidden flex flex-col">
           {/* Floating Toast Notification */}
           {toast && (
             <div className="absolute top-12 inset-x-4 z-50">
@@ -2225,7 +2229,7 @@ export default function App() {
           {screen === 'splash' && (
             <div
               onClick={() => setScreen('onboarding')}
-              className="relative flex-1 flex flex-col items-center justify-between px-8 pt-16 pb-10 cursor-pointer overflow-hidden"
+              className="relative flex-1 min-h-0 flex flex-col items-center justify-between px-8 pt-16 pb-10 cursor-pointer overflow-hidden"
               style={{
                 background: 'linear-gradient(180deg, #7C0E17 0%, #2B060A 48%, #090304 78%, #000000 100%)',
               }}
@@ -2285,7 +2289,7 @@ export default function App() {
               SCREENS 02–04 — RAW FULL-BLEED ONBOARDING (3 SLIDES)
           ================================================================ */}
           {screen === 'onboarding' && (
-            <div className="relative flex-1 flex flex-col justify-end overflow-hidden bg-black">
+            <div className="relative flex-1 min-h-0 flex flex-col justify-end overflow-hidden bg-black">
               <img
                 src={assets[ONBOARDING_SLIDES[slideIdx].photoKey]}
                 alt={ONBOARDING_SLIDES[slideIdx].title}
@@ -2358,7 +2362,7 @@ export default function App() {
               SCREEN 05 — SMOOTH DARK MATTE AUTHENTICATION
           ================================================================ */}
           {screen === 'auth' && (
-            <div className="relative flex-1 flex flex-col overflow-hidden bg-[#0A0A0E]">
+            <div className="relative flex-1 min-h-0 flex flex-col overflow-hidden bg-[#0A0A0E]">
               <div className="pointer-events-none absolute inset-x-0 top-0 h-[26%] overflow-hidden">
                 <img
                   src={assets.homeHero}
@@ -2371,7 +2375,7 @@ export default function App() {
                 />
               </div>
 
-              <div className="relative z-10 flex-1 overflow-y-auto no-scrollbar px-6 pt-[52px] pb-7 flex flex-col">
+              <div className="relative z-10 flex-1 min-h-0 overflow-y-auto no-scrollbar px-6 pt-[52px] pb-7 flex flex-col">
                 <div className="flex flex-col">
                   <div className="flex items-center justify-between mb-4">
                     <button
@@ -2516,7 +2520,7 @@ export default function App() {
               SCREEN 06 — DIGITAL PAR-Q HEALTH WAIVER (180px SIGNATURE PAD)
           ================================================================ */}
           {screen === 'parq' && (
-            <div className="flex-1 flex flex-col overflow-hidden bg-[#000000]">
+            <div className="flex-1 min-h-0 flex flex-col overflow-hidden bg-[#000000]">
               <div className="px-6 pt-2 pb-3 flex items-center justify-between shrink-0 border-b border-white/[0.06]">
                 <button
                   type="button"
@@ -2550,7 +2554,7 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="flex-1 overflow-y-auto no-scrollbar px-6 py-4 space-y-4">
+              <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-6 py-4 space-y-4">
                 <div className="space-y-1">
                   <h2 className="text-[25px] font-normal tracking-[-0.025em] text-white">Digital PAR-Q Waiver</h2>
                   <p className="text-xs font-light text-zinc-400">
@@ -2687,7 +2691,7 @@ export default function App() {
               SCREEN 07 — SMART ZERO-FAKE-KIDS FAMILY SETUP
           ================================================================ */}
           {screen === 'family' && (
-            <div className="flex-1 flex flex-col overflow-hidden bg-[#000000]">
+            <div className="flex-1 min-h-0 flex flex-col overflow-hidden bg-[#000000]">
               <div className="px-6 pt-2 pb-3 flex items-center justify-between shrink-0">
                 <button
                   type="button"
@@ -2703,7 +2707,7 @@ export default function App() {
                 <span className="text-[10.5px] tracking-widest uppercase text-zinc-500">Profiles</span>
               </div>
 
-              <div className="flex-1 overflow-y-auto no-scrollbar px-6 py-3 space-y-4">
+              <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-6 py-3 space-y-4">
                 <div className="space-y-1">
                   <h2 className="text-[25px] font-normal tracking-[-0.025em] text-white">Who Are You Training For?</h2>
                   <p className="text-xs font-light text-zinc-400">
@@ -2849,7 +2853,7 @@ export default function App() {
               SCREEN 07B — ALL SET CONFIRMATION
           ================================================================ */}
           {screen === 'all_set' && (
-            <div className="relative flex-1 flex flex-col justify-center px-6 py-8 bg-[#000000] overflow-hidden">
+            <div className="relative flex-1 min-h-0 flex flex-col justify-center px-6 py-8 bg-[#000000] overflow-hidden">
               <div
                 className="pointer-events-none absolute top-14 left-1/2 -translate-x-1/2 w-[300px] h-[300px] rounded-full blur-[72px] opacity-35"
                 style={{ background: 'radial-gradient(circle, #E63946 0%, rgba(124,14,23,0.3) 50%, rgba(0,0,0,0) 75%)' }}
@@ -2912,10 +2916,10 @@ export default function App() {
               MAIN APP SHELL — 5 TABS + HIGH-CONTRAST FLOATING BOTTOM DOCK
           ================================================================ */}
           {screen === 'main' && (
-            <div className="relative flex-1 flex flex-col overflow-hidden bg-[#000000]">
+            <div className="relative flex-1 min-h-0 flex flex-col overflow-hidden bg-[#000000]">
               <div
                 onClick={() => showFamilyMenu && setShowFamilyMenu(false)}
-                className="relative z-10 flex-1 overflow-y-auto no-scrollbar pb-28"
+                className="relative z-10 flex-1 min-h-0 overflow-y-auto no-scrollbar pb-32"
               >
                 {/* ============================================================
                     TAB 1 — HOME DASHBOARD (COMPACT SPACING & FIXED GOAL BAR!)
@@ -4259,7 +4263,10 @@ export default function App() {
               {/* ==============================================================
                   HIGH-CONTRAST FLOATING GLASS BOTTOM NAVIGATION DOCK
               ============================================================== */}
-              <div className="absolute bottom-3 inset-x-4 z-30">
+              <div
+                className="fixed left-1/2 z-40 w-[calc(100%-2rem)] max-w-[430px] -translate-x-1/2"
+                style={{ bottom: 'calc(0.75rem + env(safe-area-inset-bottom, 0px))' }}
+              >
                 <div
                   className="h-[62px] rounded-full px-2 grid grid-cols-5 items-center"
                   style={{
@@ -4271,11 +4278,11 @@ export default function App() {
                   }}
                 >
                   {[
-                    { id: 'home', label: 'Home', icon: Home },
-                    { id: 'schedule', label: 'Classes', icon: Calendar },
-                    { id: 'qr', label: 'QR Pass', icon: QrCode, isCenter: true },
+                    { id: 'home', label: 'Home', icon: House },
+                    { id: 'schedule', label: 'Classes', icon: CalendarDays },
+                    { id: 'qr', label: 'QR Pass', icon: ScanQrCode, isCenter: true },
                     { id: 'plans', label: 'Plans', icon: Crown },
-                    { id: 'profile', label: 'Profile', icon: User },
+                    { id: 'profile', label: 'Profile', icon: CircleUserRound },
                   ].map((tab) => {
                     const Icon = tab.icon;
                     const active = activeTab === tab.id;
@@ -4304,7 +4311,7 @@ export default function App() {
                                 }
                           }
                         >
-                          <Icon className="w-[19px] h-[19px] stroke-[1.85]" />
+                          <Icon className="w-5 h-5" strokeWidth={active ? 2.1 : 1.7} />
                         </span>
                       </button>
                     );
